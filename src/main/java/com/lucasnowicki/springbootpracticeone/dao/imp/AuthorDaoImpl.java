@@ -64,5 +64,12 @@ public class AuthorDaoImpl implements AuthorDao {
         );
     }
 
+    @Override
+    public void delete(long id) {
+        jdbcTemplate.update(
+                "DELETE FROM authors WHERE id = ?",
+                id);
+    }
+
 
 }

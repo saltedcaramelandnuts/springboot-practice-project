@@ -81,4 +81,18 @@ public class BookDaoImplIntegrationTest {
         assertThat(result).isPresent();
         assertThat(result.get()).isEqualTo(bookA);
     }
+
+    @Test
+    void testThatBookCanBeDeleted() {
+        Author author = TestDataUtil.createTestAuthorA();
+        authorDao.create(author);
+
+        Book bookA = TestDataUtil.createTestBookA();
+        bookA.setAuthorId(author.getId());
+        undertest.create(bookA);
+
+        undertest.delete(bookA.getIsbn());
+        Optional<Book> result = undertest.findByIsbn(bookA.getIsbn());
+        assertThat(result).isEmpty();
+    }
 }

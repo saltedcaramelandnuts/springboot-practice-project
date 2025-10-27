@@ -68,4 +68,13 @@ public class AuthorDaoImplTests {
         );
     }
 
+    @Test
+    void testThatDeleteAuthorGeneratesCorrectSql() {
+        underTest.delete(1L);
+        verify(jdbcTemplate).update(
+                "DELETE FROM authors WHERE id = ?",
+                1L
+        );
+    }
+
 }
