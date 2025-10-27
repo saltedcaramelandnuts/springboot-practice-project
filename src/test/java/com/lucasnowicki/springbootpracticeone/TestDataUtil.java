@@ -9,15 +9,13 @@ public final class TestDataUtil {
 
     public static Author createTestAuthorA() {
         return Author.builder()
-                .id(1L)
                 .name("Lucas")
-                .age(37)
+                .age(57)
                 .build();
     }
 
     public static Author createTestAuthorB() {
         return Author.builder()
-                .id(2L)
                 .name("Marian")
                 .age(39)
                 .build();
@@ -25,31 +23,30 @@ public final class TestDataUtil {
 
     public static Author createTestAuthorC() {
         return Author.builder()
-                .id(3L)
                 .name("Marianna")
                 .age(23)
                 .build();
     }
 
-    public static Book createTestBookA() {
+    public static Book createTestBookA(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-0")
                 .title("shadow")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
-    public static Book createTestBookB() {
+    public static Book createTestBookB(final Author author) {
         return Book.builder()
                 .isbn("978--2345-6789-1")
                 .title("dupa123")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
-    public static Book createTestBookC() {
+    public static Book createTestBookC(final Author author) {
         return Book.builder()
                 .isbn("978-1-2345-6789-2")
                 .title("cos tam innego jeszcze")
-                .authorId(1L)
+                .author(author)
                 .build();
     }
 }
