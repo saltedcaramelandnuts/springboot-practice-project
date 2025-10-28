@@ -10,16 +10,16 @@ import javax.sql.DataSource;
 
 @SpringBootApplication
 @Log
-public class SpringbootpracticeoneApplication implements CommandLineRunner {
+public class BooksApiApplication implements CommandLineRunner {
 
     private final DataSource dataSource;
 
-    public SpringbootpracticeoneApplication(DataSource dataSource) {
+    public BooksApiApplication(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 
 	public static void main(String[] args) {
-		SpringApplication.run(SpringbootpracticeoneApplication.class, args);
+		SpringApplication.run(BooksApiApplication.class, args);
 	}
 
 

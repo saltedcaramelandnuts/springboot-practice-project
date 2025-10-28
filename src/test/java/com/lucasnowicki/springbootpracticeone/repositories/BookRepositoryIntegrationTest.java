@@ -1,12 +1,14 @@
 package com.lucasnowicki.springbootpracticeone.repositories;
 
 import com.lucasnowicki.springbootpracticeone.TestDataUtil;
-import com.lucasnowicki.springbootpracticeone.domain.Author;
-import com.lucasnowicki.springbootpracticeone.domain.Book;
+import com.lucasnowicki.springbootpracticeone.domain.entities.AuthorEntity;
+import com.lucasnowicki.springbootpracticeone.domain.entities.BookEntity;
 import com.lucasnowicki.springbootpracticeone.respositories.BookRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -18,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @ExtendWith(SpringExtension.class)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.ANY)
 public class BookRepositoryIntegrationTest {
 
     private BookRepository undertest;
@@ -29,56 +32,56 @@ public class BookRepositoryIntegrationTest {
 
     @Test
     void testThatBookCanBeCreatedAndRecalled() {
-        Author author = TestDataUtil.createTestAuthorA();
-        Book book = TestDataUtil.createTestBookA(author);
-        undertest.save(book);
-        Optional<Book> result = undertest.findById(book.getIsbn());
-        assertThat(result.get()).isEqualTo(book);
+        AuthorEntity authorEntity = TestDataUtil.createTestAuthorA();
+        BookEntity BookEntity = TestDataUtil.createTestBookA(authorEntity);
+        undertest.save(BookEntity);
+        Optional<BookEntity> result = undertest.findById(BookEntity.getIsbn());
+        assertThat(result.get()).isEqualTo(BookEntity);
     }
 
     @Test
     void testThatMultipleBooksCanBeCreated() {
-        Author author = TestDataUtil.createTestAuthorA();
-        Book bookA = TestDataUtil.createTestBookA(author);
-        undertest.save(bookA);
+        AuthorEntity authorEntity = TestDataUtil.createTestAuthorA();
+        BookEntity bookEntityA = TestDataUtil.createTestBookA(authorEntity);
+        undertest.save(bookEntityA);
 
-        Book bookB = TestDataUtil.createTestBookB(author);
-        undertest.save(bookB);
+        BookEntity bookEntityB = TestDataUtil.createTestBookB(authorEntity);
+        undertest.save(bookEntityB);
 
-        Book bookC = TestDataUtil.createTestBookC(author);
-        undertest.save(bookC);
+        BookEntity bookEntityC = TestDataUtil.createTestBookC(authorEntity);
+        undertest.save(bookEntityC);
 
-        Iterable<Book> result = undertest.findAll();
+        Iterable<BookEntity> result = undertest.findAll();
 
         assertThat(result)
                 .hasSize(3)
-                .containsExactly(bookA, bookB, bookC);
+                .containsExactly(bookEntityA, bookEntityB, bookEntityC);
     }
 
     @Test
     void testThatBookCanBeUpdated() {
-        Author author = TestDataUtil.createTestAuthorA();
-        Book bookA = TestDataUtil.createTestBookA(author);
-        undertest.save(bookA);
+        AuthorEntity authorEntity = TestDataUtil.createTestAuthorA();
+        BookEntity bookEntityA = TestDataUtil.createTestBookA(authorEntity);
+        undertest.save(bookEntityA);
 
-        bookA.setTitle("UPDATED");
-        undertest.save(bookA);
+        bookEntityA.setTitle("UPDATED");
+        undertest.save(bookEntityA);
 
-        Optional<Book> result = undertest.findById(bookA.getIsbn());
+        Optional<BookEntity> result = undertest.findById(bookEntityA.getIsbn());
 
         assertThat(result).isPresent();
-        assertThat(result.get()).isEqualTo(bookA);
+        assertThat(result.get()).isEqualTo(bookEntityA);
     }
 
     @Test
     void testThatBookCanBeDeleted() {
-        Author author = TestDataUtil.createTestAuthorA();
+        AuthorEntity authorEntity = TestDataUtil.createTestAuthorA();
 
-        Book bookA = TestDataUtil.createTestBookA(author);
-        undertest.save(bookA);
+        BookEntity bookEntityA = TestDataUtil.createTestBookA(authorEntity);
+        undertest.save(bookEntityA);
 
-        undertest.deleteById(bookA.getIsbn());
-        Optional<Book> result = undertest.findById(bookA.getIsbn());
+        undertest.deleteById(bookEntityA.getIsbn());
+        Optional<BookEntity> result = undertest.findById(bookEntityA.getIsbn());
         assertThat(result).isEmpty();
     }
 }

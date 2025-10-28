@@ -1,0 +1,46 @@
+package com.lucasnowicki.springbootpracticeone.services.impl;
+
+import com.lucasnowicki.springbootpracticeone.domain.entities.AuthorEntity;
+import com.lucasnowicki.springbootpracticeone.respositories.AuthorRepository;
+import com.lucasnowicki.springbootpracticeone.services.AuthorService;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.StreamSupport;
+
+@Service
+public class AuthorServiceImpl implements AuthorService {
+
+    private final AuthorRepository authorRepository;
+
+    public AuthorServiceImpl(AuthorRepository authorRepository) {
+        this.authorRepository = authorRepository;
+    }
+
+    @Override
+    public AuthorEntity save(AuthorEntity authorEntity) {
+        return authorRepository.save(authorEntity);
+    }
+
+    @Override
+    public List<AuthorEntity> findAll() {
+        return StreamSupport.stream(authorRepository
+                .findAll()
+                .spliterator(),
+                false)
+                .toList();
+    }
+
+    @Override
+    public Optional<AuthorEntity> findById(Long id) {
+        return authorRepository.findById(id);
+    }
+
+    @Override
+    public boolean isExists(Long id) {
+        return authorRepository.existsById(id);
+    }
+
+
+}

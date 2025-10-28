@@ -1,4 +1,4 @@
-package com.lucasnowicki.springbootpracticeone.domain;
+package com.lucasnowicki.springbootpracticeone.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -10,7 +10,7 @@ import lombok.*;
 @Entity
 @Table(name = "authors")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Author {
+public class AuthorEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "author_id_sequence")

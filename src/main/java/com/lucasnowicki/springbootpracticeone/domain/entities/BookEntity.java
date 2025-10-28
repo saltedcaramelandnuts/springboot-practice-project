@@ -1,4 +1,4 @@
-package com.lucasnowicki.springbootpracticeone.domain;
+package com.lucasnowicki.springbootpracticeone.domain.entities;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -10,7 +10,9 @@ import lombok.*;
 @Entity
 @Table(name="books")
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class Book {
+public class BookEntity {
+
+
     @Id
     @EqualsAndHashCode.Include
     private String isbn;
@@ -18,5 +20,5 @@ public class Book {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "author_id")
-    private Author author;
+    private AuthorEntity authorEntity;
 }
