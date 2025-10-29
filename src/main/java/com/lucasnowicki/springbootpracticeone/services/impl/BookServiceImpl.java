@@ -3,6 +3,8 @@ package com.lucasnowicki.springbootpracticeone.services.impl;
 import com.lucasnowicki.springbootpracticeone.domain.entities.BookEntity;
 import com.lucasnowicki.springbootpracticeone.respositories.BookRepository;
 import com.lucasnowicki.springbootpracticeone.services.BookService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -32,6 +34,12 @@ public class BookServiceImpl implements BookService {
                         false)
                 .toList();
     }
+
+    @Override
+    public Page<BookEntity> findAll(Pageable pageable) {
+        return bookRepository.findAll(pageable);
+    }
+
 
     @Override
     public Optional<BookEntity> findByIsbn(String isbn) {
